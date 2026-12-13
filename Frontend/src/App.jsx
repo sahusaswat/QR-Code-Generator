@@ -65,6 +65,15 @@ function Layout({ theme, toggleTheme, children }) {
 
 export default function App() {
   const [theme, toggleTheme] = useTheme();
+
+  return (
+    <BrowserRouter>
+      <Site theme={theme} toggleTheme={toggleTheme} />
+    </BrowserRouter>
+  );
+}
+
+function Site({ theme, toggleTheme }) {
   const location = useLocation();
 
   useEffect(() => {
@@ -74,14 +83,12 @@ export default function App() {
   }, [location.pathname]);
 
   return (
-    <BrowserRouter>
-      <Layout theme={theme} toggleTheme={toggleTheme}>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/admin" element={<Admin />} />
-          <Route path="*" element={<Home />} />
-        </Routes>
-      </Layout>
-    </BrowserRouter>
+    <Layout theme={theme} toggleTheme={toggleTheme}>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/admin" element={<Admin />} />
+        <Route path="*" element={<Home />} />
+      </Routes>
+    </Layout>
   );
 }
