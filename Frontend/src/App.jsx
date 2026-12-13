@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { BrowserRouter, Routes, Route, Link, useLocation } from 'react-router-dom';
 import Home from './pages/Home';
 import Admin from './pages/Admin';
-import { IconSun, IconMoon, IconShield } from './components/icons';
+import { IconSun, IconMoon } from './components/icons';
 
 function useTheme() {
   const [theme, setTheme] = useState(() => {
@@ -42,10 +42,6 @@ function Layout({ theme, toggleTheme, children }) {
             QRFly
           </Link>
           <nav className="header-nav">
-            <Link to="/admin" className="btn btn-ghost" style={{ fontSize: '13.5px', padding: '8px 14px' }}>
-              <IconShield width={15} height={15} />
-              Admin
-            </Link>
             <ThemeToggle theme={theme} onToggle={toggleTheme} />
           </nav>
         </div>
@@ -54,9 +50,7 @@ function Layout({ theme, toggleTheme, children }) {
       <footer className="footer">
         <div className="container footer-inner">
           <span>QRFly — free QR codes, no sign-up required.</span>
-          <span>
-            Built for speed · <Link to="/admin">Admin panel</Link>
-          </span>
+          <span>Built for speed</span>
         </div>
       </footer>
     </>
