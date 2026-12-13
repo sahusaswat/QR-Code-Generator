@@ -71,7 +71,7 @@ function Site({ theme, toggleTheme }) {
   const location = useLocation();
 
   useEffect(() => {
-    if (location.pathname !== '/admin') {
+    if (location.pathname !== '/adminhoneyqr9663') {
       import('./api').then(({ trackVisit }) => trackVisit());
     }
   }, [location.pathname]);
@@ -80,7 +80,7 @@ function Site({ theme, toggleTheme }) {
     <Layout theme={theme} toggleTheme={toggleTheme}>
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/admin" element={<Admin />} />
+        <Route path="/adminhoneyqr9663" element={<Admin />} />
         <Route path="*" element={<Home />} />
       </Routes>
     </Layout>
