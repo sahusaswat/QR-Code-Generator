@@ -2,11 +2,11 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://qrfly-backend.onrender.com/api/:path*"
+      "destination": "https://qr-code-generator-2uia.onrender.com/api/:path*"
     },
     {
       "source": "/r/:path*",
-      "destination": "https://qrfly-backend.onrender.com/r/:path*"
+      "destination": "https://qr-code-generator-2uia.onrender.com/r/:path*"
     },
     {
       "source": "/(.*)",
