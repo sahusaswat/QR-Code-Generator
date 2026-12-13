@@ -83,3 +83,6 @@ Open **http://localhost:5173/admin**.
 1. Deploy the backend (any Node host / VPS) with a real MongoDB URI and domain.
 2. Set `QR_BASE_URL` to the public domain **before** you hand out QR codes.
 3. Build the frontend (`npm run build` inside `Frontend`) and serve the static `dist/` folder from the backend or any static host, proxying `/api` and `/r` to the backend.
+
+## Planned improvements (to implement later)
+- **Server-side protection for the admin dashboard.** Right now the admin panel lives at a secret URL with no link in the UI, and it is secured by the admin login (registration closes after the first admin). However, because this is a client-side React app, the secret path is still visible to anyone who inspects the JavaScript bundle — it is a hidden door, not a locked one. When required, we will harden this by moving the admin dashboard behind **server-side authentication** (e.g. server-rendered login session / middleware-guarded admin routes on the backend) so the panel is never reachable without valid credentials.
